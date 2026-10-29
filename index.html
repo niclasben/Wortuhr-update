@@ -125,10 +125,14 @@
   <div class="card">
     <h2>Was ist neu in diesem Update?</h2>
     <ul class="fixes">
-      <li><b>Zeitzone:</b> „Automatische Zeitzone“ lässt sich jetzt korrekt deaktivieren und speichern.</li>
+      <li><b>Sommer-/Winterzeit:</b> Die Umstellung wird jetzt direkt auf der Uhr nach der gesetzlichen EU-Regel berechnet, statt über den externen Dienst worldtimeapi.org – der zeitweise ausfällt und dann zu falscher Uhrzeit trotz „Automatischer Zeitzone“ führte.</li>
+      <li><b>Zeitzone:</b> „Automatische Zeitzone“ lässt sich korrekt deaktivieren und speichern.</li>
       <li><b>Web-Interface:</b> die Einstellungsseite lädt nach dem Speichern zuverlässig, ohne dass ein Neustart der Uhr nötig ist.</li>
       <li><b>Farbe &amp; Helligkeit:</b> Änderungen erscheinen sofort auf der Uhr statt erst nach 1–2 Minuten.</li>
     </ul>
+    <div class="safe-note" style="margin-top:14px;">
+      Läuft deine Uhr gerade falsch, weil sie wegen des worldtimeapi.org-Ausfalls nicht auf Winterzeit umgeschaltet hat? Nach diesem Update behebt sich das von selbst – spätestens eine Minute nach dem Flashen, sobald die Uhrzeit vom Zeitserver neu abgeglichen wurde.
+    </div>
   </div>
 
   <div class="card supported-only">

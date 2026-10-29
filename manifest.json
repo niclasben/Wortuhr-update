@@ -1,6 +1,6 @@
 {
   "name": "Wortuhr Firmware (Bugfix-Update)",
-  "version": "2026.08.29",
+  "version": "2026.10.29",
   "new_install_prompt_erase": false,
   "builds": [
     {
