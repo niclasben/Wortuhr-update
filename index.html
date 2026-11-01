@@ -129,9 +129,13 @@
       <li><b>Zeitzone:</b> „Automatische Zeitzone“ lässt sich korrekt deaktivieren und speichern.</li>
       <li><b>Web-Interface:</b> die Einstellungsseite lädt nach dem Speichern zuverlässig, ohne dass ein Neustart der Uhr nötig ist.</li>
       <li><b>Farbe &amp; Helligkeit:</b> Änderungen erscheinen sofort auf der Uhr statt erst nach 1–2 Minuten.</li>
+      <li><b>Standardwerte:</b> Stromversorgung, Helligkeit und „LED-Check bei Start“ werden mit diesem Update <b>einmalig</b> auf 5000&nbsp;mA, 80&nbsp;% und „Aktiv“ gesetzt. Hast du hier eigene Werte eingestellt, kannst du sie danach jederzeit wieder auf der Einstellungsseite deiner Uhr ändern – das Update überschreibt sie nur dieses eine Mal.</li>
     </ul>
     <div class="safe-note" style="margin-top:14px;">
       Läuft deine Uhr gerade falsch, weil sie wegen des worldtimeapi.org-Ausfalls nicht auf Winterzeit umgeschaltet hat? Nach diesem Update behebt sich das von selbst – spätestens eine Minute nach dem Flashen, sobald die Uhrzeit vom Zeitserver neu abgeglichen wurde.
+    </div>
+    <div class="safe-note" style="margin-top:14px;">
+      Direkt nach dem Update läuft beim nächsten Start einmal ein kurzer LED-Check (die LEDs blitzen kurz auf) – das ist durch die neue „LED-Check bei Start“-Einstellung so gewollt und kein Fehler.
     </div>
   </div>
 
@@ -142,7 +146,7 @@
       <li>Ein USB-Kabel, mit dem du deine Wortuhr (Wemos&nbsp;D1&nbsp;mini) an den Computer anschließt.</li>
     </ol>
     <div class="safe-note">
-      Deine WLAN-Zugangsdaten, Farbwahl und sonstigen Einstellungen bleiben beim normalen Update erhalten. Nur bei explizitem „Erase device“ im Installer-Dialog wird der komplette Speicher gelöscht – das ist für dieses Update nicht nötig.
+      Deine WLAN-Zugangsdaten, Farbwahl und sonstigen Einstellungen bleiben beim normalen Update erhalten – mit Ausnahme von Stromversorgung, Helligkeit und LED-Check, die mit diesem Update einmalig neu gesetzt werden (siehe oben). Nur bei explizitem „Erase device“ im Installer-Dialog wird der komplette Speicher gelöscht – das ist für dieses Update nicht nötig.
     </div>
   </div>
 
