@@ -130,6 +130,7 @@
       <li><b>Web-Interface:</b> die Einstellungsseite lädt nach dem Speichern zuverlässig, ohne dass ein Neustart der Uhr nötig ist.</li>
       <li><b>Farbe &amp; Helligkeit:</b> Änderungen erscheinen sofort auf der Uhr statt erst nach 1–2 Minuten.</li>
       <li><b>Standardwerte:</b> Stromversorgung, Helligkeit und „LED-Check bei Start“ werden mit diesem Update <b>einmalig</b> auf 5000&nbsp;mA, 80&nbsp;% und „Aktiv“ gesetzt. Hast du hier eigene Werte eingestellt, kannst du sie danach jederzeit wieder auf der Einstellungsseite deiner Uhr ändern – das Update überschreibt sie nur dieses eine Mal.</li>
+      <li><b>WLAN bleibt erhalten:</b> Der Installer hat bisher standardmäßig den kompletten Speicher gelöscht, ohne das anzuzeigen – dadurch gingen WLAN-Zugangsdaten und alle Einstellungen verloren. Das ist jetzt behoben: Du bekommst beim Installieren einen zusätzlichen Zwischenschritt angezeigt (siehe unten) und kannst das Löschen bewusst ablehnen.</li>
     </ul>
     <div class="safe-note" style="margin-top:14px;">
       Läuft deine Uhr gerade falsch, weil sie wegen des worldtimeapi.org-Ausfalls nicht auf Winterzeit umgeschaltet hat? Nach diesem Update behebt sich das von selbst – spätestens eine Minute nach dem Flashen, sobald die Uhrzeit vom Zeitserver neu abgeglichen wurde.
@@ -146,7 +147,7 @@
       <li>Ein USB-Kabel, mit dem du deine Wortuhr (Wemos&nbsp;D1&nbsp;mini) an den Computer anschließt.</li>
     </ol>
     <div class="safe-note">
-      Deine WLAN-Zugangsdaten, Farbwahl und sonstigen Einstellungen bleiben beim normalen Update erhalten – mit Ausnahme von Stromversorgung, Helligkeit und LED-Check, die mit diesem Update einmalig neu gesetzt werden (siehe oben). Nur bei explizitem „Erase device“ im Installer-Dialog wird der komplette Speicher gelöscht – das ist für dieses Update nicht nötig.
+      Deine WLAN-Zugangsdaten, Farbwahl und sonstigen Einstellungen bleiben erhalten, solange du beim Installieren den Haken bei „Erase device“ <b>nicht</b> setzt (siehe Schritt 3 unten). Ausnahme: Stromversorgung, Helligkeit und LED-Check werden mit diesem Update einmalig neu gesetzt (siehe oben).
     </div>
   </div>
 
@@ -154,7 +155,12 @@
     <h2 style="margin-bottom:18px;">Update installieren</h2>
     <esp-web-install-button manifest="manifest.json"></esp-web-install-button>
     <div class="browser-note">
-      Klicke auf „Connect“, wähle im Popup deiner Wortuhr entsprechenden seriellen Port aus (meist „USB Serial“ oder „CH340“) und folge den Anweisungen. Der Vorgang dauert etwa eine Minute.
+      <ol style="margin:0; padding-left:1.2em;">
+        <li>Klicke auf „Connect“, wähle im Popup deiner Wortuhr entsprechenden seriellen Port aus (meist „USB Serial“ oder „CH340“).</li>
+        <li>Klicke auf „Install Wortuhr Firmware …“.</li>
+        <li>Es erscheint die Frage „Do you want to erase the device before installing …“ mit einer Checkbox „Erase device“. <b>Lass den Haken deaktiviert</b> und klicke auf „Next“ – sonst werden WLAN und alle Einstellungen gelöscht.</li>
+        <li>Bestätige die folgende Meldung mit „Install“. Der Vorgang dauert danach etwa eine Minute.</li>
+      </ol>
     </div>
   </div>
 

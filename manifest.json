@@ -1,7 +1,7 @@
 {
   "name": "Wortuhr Firmware (Bugfix-Update)",
   "version": "2026.11.01",
-  "new_install_prompt_erase": false,
+  "new_install_prompt_erase": true,
   "builds": [
     {
       "chipFamily": "ESP8266",
