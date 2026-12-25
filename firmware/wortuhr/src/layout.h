@@ -35,8 +35,6 @@ int languageById(const char* id);           // unbekannt: 0 (Deutsch)
 
 Picture timePicture(int language, int hour, int minute, const WordOptions& options);
 
-// Einbaulage der LEDs, von vorne gesehen. rotation = Vierteldrehungen im Uhrzeigersinn:
-//   0  erste LED unten links, Streifen waagrecht     1  oben links, senkrecht
-//   2  oben rechts, waagrecht                        3  unten rechts, senkrecht
-// mirrored spiegelt danach links und rechts.
-int ledIndex(int cell, int rotation, bool mirrored);
+// Einbaulage der LEDs, von vorne gesehen. Normal liegt die erste LED unten links.
+// rotated: Platte um 180 Grad gedreht. mirrored: links und rechts vertauscht.
+int ledIndex(int cell, bool rotated, bool mirrored);

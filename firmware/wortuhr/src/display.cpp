@@ -61,7 +61,7 @@ void send(uint8_t level) {
   lastShow = millis();
 }
 
-void setCell(int cell, const CRGB& color) { leds[ledIndex(cell, Config::rotation, Config::mirrored)] = color; }
+void setCell(int cell, const CRGB& color) { leds[ledIndex(cell, Config::rotated, Config::mirrored)] = color; }
 
 void show() {
   for (int i = 0; i < GRID_CELLS; i++) setCell(i, current.cell(i));

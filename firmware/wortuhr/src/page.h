@@ -76,7 +76,7 @@ progress{width:100%;margin-top:12px}
 )HTML" SPECIAL_HTML R"HTML(<details><summary>Aufbau der Uhr</summary><form data-save data-confirm="Nur ändern, wenn falsche Buchstaben leuchten. Wirklich übernehmen?">
 <p class="hint"><b>Normalerweise nichts ändern.</b> Diese Werte müssen zur Frontplatte und zum Einbau der LEDs passen. Sie bleiben auch nach Updates erhalten.</p>
 <label for="language">Sprache der Frontplatte</label><select id="language"></select>
-<label for="rotation">LED-Platte gedreht um (im Uhrzeigersinn, von vorne)</label><select id="rotation" data-type="number"><option value="0">0° (erste LED unten links)</option><option value="1">90° (oben links, Streifen senkrecht)</option><option value="2">180° (oben rechts)</option><option value="3">270° (unten rechts, Streifen senkrecht)</option></select>
+<label class="check"><input id="rotated" type="checkbox">LED-Platte um 180° gedreht</label>
 <label class="check"><input id="mirrored" type="checkbox">Links und rechts vertauscht</label>
 <label class="check"><input id="ledCheck" type="checkbox">LED-Test beim Einschalten</label>
 <button>Übernehmen</button></form></details>

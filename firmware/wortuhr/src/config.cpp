@@ -32,7 +32,7 @@ namespace Config {
   float nightBrightness = 0;
 
   int language = 0;
-  int rotation = 0;
+  bool rotated = false;
   bool mirrored = false;
   int minuteMode = MINUTES_NEAREST;
   bool threeQuarter = false;
@@ -99,7 +99,7 @@ void Config::load() {
   const String storedName = cleanName(doc["name"] | "");
   if (storedName.length()) name = storedName;
   language = languageById(doc["language"] | DEFAULT_LANGUAGE);
-  rotation = constrain(doc["rotation"] | rotation, 0, 3);
+  rotated = doc["rotated"] | rotated;
   mirrored = doc["mirrored"] | mirrored;
   minuteMode = constrain(doc["minute_mode"] | minuteMode, int(MINUTES_NEAREST), int(MINUTES_DOWN));
   threeQuarter = doc["three_quarter"] | threeQuarter;
@@ -134,7 +134,7 @@ bool Config::save() {
   json.add("night_brightness", nightBrightness);
   json.add("name", name);
   json.add("language", languageId(language));
-  json.add("rotation", rotation);
+  json.add("rotated", rotated);
   json.add("mirrored", mirrored);
   json.add("minute_mode", minuteMode);
   json.add("three_quarter", threeQuarter);

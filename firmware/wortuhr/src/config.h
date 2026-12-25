@@ -22,7 +22,7 @@ namespace Config {
   extern float nightBrightness;  // 0..1, 0 = ganz aus
 
   extern int language;         // Nummer aus layout.h
-  extern int rotation;         // Einbaulage der LEDs, siehe ledIndex()
+  extern bool rotated;         // Einbaulage der LEDs, siehe ledIndex()
   extern bool mirrored;
   extern int minuteMode;       // siehe MinuteMode in layout.h
   extern bool threeQuarter;

@@ -30,8 +30,7 @@ Beides steht auf der Einstellungsseite unter „Aufbau der Uhr“ und bleibt nac
 
 - **Sprache:** Hochdeutsch oder Schweizerdeutsch. Eine weitere Frontplatte braucht nur einen Eintrag in
   `firmware/wortuhr/src/layout.cpp`.
-- **LED-Platte:** um 0°, 90°, 180° oder 270° gedreht und bei Bedarf gespiegelt. 90° und 270° gelten für senkrecht
-  verlegte Streifen (11 Streifen mit je 10 LEDs).
+- **LED-Platte:** um 180° gedreht oder links und rechts vertauscht.
 
 ## Selbst bauen
 

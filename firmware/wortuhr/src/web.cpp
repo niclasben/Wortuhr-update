@@ -102,7 +102,7 @@ static void getConfig() {
     json.endArray();
     json.add("language", languageId(Config::language));
     json.add("hasThreeQuarter", languageHasThreeQuarter(Config::language));
-    json.add("rotation", Config::rotation);
+    json.add("rotated", Config::rotated);
     json.add("mirrored", Config::mirrored);
     json.add("minuteMode", Config::minuteMode);
     json.add("threeQuarter", Config::threeQuarter);
@@ -144,7 +144,7 @@ static void putConfig() {
   Config::minuteMode = constrain(doc["minuteMode"] | Config::minuteMode, int(MINUTES_NEAREST), int(MINUTES_DOWN));
   Config::threeQuarter = doc["threeQuarter"] | Config::threeQuarter;
   if (doc.containsKey("language")) Config::language = languageById(doc["language"]);
-  Config::rotation = constrain(doc["rotation"] | Config::rotation, 0, 3);
+  Config::rotated = doc["rotated"] | Config::rotated;
   Config::mirrored = doc["mirrored"] | Config::mirrored;
   Config::ledCheck = doc["ledCheck"] | Config::ledCheck;
 

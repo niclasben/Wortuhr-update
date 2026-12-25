@@ -161,18 +161,14 @@ Picture timePicture(int language, int hour, int minute, const WordOptions& optio
   return picture;
 }
 
-int ledIndex(int cell, int rotation, bool mirrored) {
+int ledIndex(int cell, bool rotated, bool mirrored) {
   int col = cell % GRID_COLS;
-  const int row = cell / GRID_COLS;
+  int row = cell / GRID_COLS;
   if (mirrored) col = GRID_COLS - 1 - col;
-
-  // along = Position im Streifen, strip = Nummer des Streifens, je ab der ersten LED
-  int along, strip, length;
-  switch (rotation & 3) {
-    case 1:  along = row;                  strip = col;                  length = GRID_ROWS; break;
-    case 2:  along = GRID_COLS - 1 - col;  strip = row;                  length = GRID_COLS; break;
-    case 3:  along = GRID_ROWS - 1 - row;  strip = GRID_COLS - 1 - col;  length = GRID_ROWS; break;
-    default: along = col;                  strip = GRID_ROWS - 1 - row;  length = GRID_COLS; break;
+  if (rotated) {
+    col = GRID_COLS - 1 - col;
+    row = GRID_ROWS - 1 - row;
   }
-  return strip * length + (strip % 2 ? length - 1 - along : along);
+  const int strip = GRID_ROWS - 1 - row;  // von unten gezaehlt, jede zweite Reihe laeuft rueckwaerts
+  return strip * GRID_COLS + (strip % 2 ? GRID_COLS - 1 - col : col);
 }

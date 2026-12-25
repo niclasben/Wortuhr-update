@@ -1,6 +1,6 @@
 #pragma once
 
-#define FIRMWARE_VERSION "2026.12.25"
+#define FIRMWARE_VERSION "2026.12.25.1"
 
 // 11 x 10 Buchstaben im Zickzack. Bis zu 4 weitere LEDs am Ende des Streifens bleiben dunkel.
 #define GRID_COLS 11
