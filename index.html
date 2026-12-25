@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Wortuhr Firmware-Update</title>
+<title>Wortuhr Firmware</title>
 <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
 <style>
   :root {
@@ -119,71 +119,67 @@
 <body>
 <div class="wrap">
 
-  <h1>🕐 Wortuhr Firmware-Update</h1>
-  <p class="subtitle">Browser-basiertes Update für bereits gebaute Wortuhren – ganz ohne Arduino IDE.</p>
+  <h1>Wortuhr Firmware</h1>
+  <p class="subtitle">Für Wortuhren mit Wemos D1 mini (ESP8266) und 11 × 10 Buchstaben.</p>
 
   <div class="card">
-    <h2>Was ist neu in diesem Update?</h2>
+    <h2>Was ist neu?</h2>
     <ul class="fixes">
-      <li><b>Sommer-/Winterzeit:</b> Die Umstellung wird jetzt direkt auf der Uhr nach der gesetzlichen EU-Regel berechnet, statt über den externen Dienst worldtimeapi.org – der zeitweise ausfällt und dann zu falscher Uhrzeit trotz „Automatischer Zeitzone“ führte.</li>
-      <li><b>Zeitzone:</b> „Automatische Zeitzone“ lässt sich korrekt deaktivieren und speichern.</li>
-      <li><b>Web-Interface:</b> die Einstellungsseite lädt nach dem Speichern zuverlässig, ohne dass ein Neustart der Uhr nötig ist.</li>
-      <li><b>Farbe &amp; Helligkeit:</b> Änderungen erscheinen sofort auf der Uhr statt erst nach 1–2 Minuten.</li>
-      <li><b>Standardwerte:</b> Stromversorgung, Helligkeit und „LED-Check bei Start“ werden mit diesem Update <b>einmalig</b> auf 5000&nbsp;mA, 80&nbsp;% und „Aktiv“ gesetzt. Hast du hier eigene Werte eingestellt, kannst du sie danach jederzeit wieder auf der Einstellungsseite deiner Uhr ändern – das Update überschreibt sie nur dieses eine Mal.</li>
-      <li><b>WLAN bleibt erhalten:</b> Der Installer hat bisher standardmäßig den kompletten Speicher gelöscht, ohne das anzuzeigen – dadurch gingen WLAN-Zugangsdaten und alle Einstellungen verloren. Das ist jetzt behoben: Du bekommst beim Installieren einen zusätzlichen Zwischenschritt angezeigt (siehe unten) und kannst das Löschen bewusst ablehnen.</li>
+      <li><b>Updates per WLAN:</b> Nach dieser Installation geht jedes weitere Update über die Einstellungsseite der Uhr, ohne USB-Kabel.</li>
+      <li><b>Feste Adresse:</b> Die Uhr ist unter <code>http://wortuhr.local</code> erreichbar. Weitere Uhren im selben WLAN bekommen automatisch eine eigene, dauerhafte Adresse.</li>
+      <li><b>Animationen:</b> Auf Wunsch wechselt die Zeit mit einer von sechs Animationen, zum Beispiel Überblenden oder Buchstabenregen.</li>
+      <li><b>Nachts dimmen:</b> Die Uhr kann nachts dunkler leuchten oder ganz ausgehen.</li>
+      <li><b>Stabiler:</b> Deutlich mehr freier Arbeitsspeicher. Die Einstellungsseite zeigt, ob und warum die Uhr abgestürzt ist. Nach mehreren Ausfällen startet sie in einem sparsamen Notbetrieb.</li>
+      <li><b>Sommer-/Winterzeit:</b> Die Uhr rechnet sie selbst aus, ohne externen Dienst.</li>
+      <li><b>Nach einem Stromausfall:</b> Die Uhr versucht es erneut, wenn das WLAN noch nicht bereit ist.</li>
+      <li><b>Netzteil:</b> Die Uhr dimmt automatisch, bevor die eingestellte Leistung überschritten wird.</li>
+      <li><b>Ohne E-Mail-Funktion:</b> Die Firmware enthält keine Zugangsdaten mehr.</li>
     </ul>
-    <div class="safe-note" style="margin-top:14px;">
-      Läuft deine Uhr gerade falsch, weil sie wegen des worldtimeapi.org-Ausfalls nicht auf Winterzeit umgeschaltet hat? Nach diesem Update behebt sich das von selbst – spätestens eine Minute nach dem Flashen, sobald die Uhrzeit vom Zeitserver neu abgeglichen wurde.
-    </div>
-    <div class="safe-note" style="margin-top:14px;">
-      Direkt nach dem Update läuft beim nächsten Start einmal ein kurzer LED-Check (die LEDs blitzen kurz auf) – das ist durch die neue „LED-Check bei Start“-Einstellung so gewollt und kein Fehler.
-    </div>
-  </div>
-
-  <div class="card supported-only">
-    <h2>Was du brauchst</h2>
-    <ol>
-      <li>Den Browser <b>Google Chrome</b> oder <b>Microsoft Edge</b> am Computer (Windows, macOS oder Linux). Firefox und Safari funktionieren wegen fehlender Web-Serial-Unterstützung nicht.</li>
-      <li>Ein USB-Kabel, mit dem du deine Wortuhr (Wemos&nbsp;D1&nbsp;mini) an den Computer anschließt.</li>
-    </ol>
-    <div class="safe-note">
-      Deine WLAN-Zugangsdaten, Farbwahl und sonstigen Einstellungen bleiben erhalten, solange du beim Installieren den Haken bei „Erase device“ <b>nicht</b> setzt (siehe Schritt 3 unten). Ausnahme: Stromversorgung, Helligkeit und LED-Check werden mit diesem Update einmalig neu gesetzt (siehe oben).
-    </div>
   </div>
 
   <div class="card install-box supported-only">
-    <h2 style="margin-bottom:18px;">Update installieren</h2>
+    <h2>Installieren</h2>
     <esp-web-install-button manifest="manifest.json"></esp-web-install-button>
-    <div class="browser-note">
-      <ol style="margin:0; padding-left:1.2em;">
-        <li>Klicke auf „Connect“, wähle im Popup deiner Wortuhr entsprechenden seriellen Port aus (meist „USB Serial“ oder „CH340“).</li>
-        <li>Klicke auf „Install Wortuhr Firmware …“.</li>
-        <li>Es erscheint die Frage „Do you want to erase the device before installing …“ mit einer Checkbox „Erase device“. <b>Lass den Haken deaktiviert</b> und klicke auf „Next“ – sonst werden WLAN und alle Einstellungen gelöscht.</li>
-        <li>Bestätige die folgende Meldung mit „Install“. Der Vorgang dauert danach etwa eine Minute.</li>
-      </ol>
-    </div>
   </div>
 
-  <div class="card unsupported">
-    <h2>Dein Browser wird nicht unterstützt</h2>
-    <p>Für das Firmware-Update über den Browser wird die <b>Web Serial API</b> benötigt. Diese steht aktuell nur in Chromium-basierten Browsern zur Verfügung.</p>
-    <p>Bitte öffne diese Seite in <b>Google Chrome</b> oder <b>Microsoft Edge</b> auf einem Windows-, macOS- oder Linux-Computer (kein Smartphone, kein iPad).</p>
+  <div class="card supported-only">
+    <h2>Erste Installation per USB</h2>
+    <ol>
+      <li>Uhr mit einem USB-Datenkabel an den Computer anschließen.</li>
+      <li>Oben auf „Connect“ klicken und den Anschluss der Uhr wählen (meist „USB Serial“ oder „CH340“).</li>
+      <li>„Install“ wählen. Bei „Erase device“ den Haken <b>nicht</b> setzen, sonst gehen WLAN und Einstellungen verloren.</li>
+      <li>Mit „Install“ bestätigen und etwa eine Minute warten.</li>
+    </ol>
   </div>
 
   <div class="card">
-    <h2>Herkunft &amp; Lizenz</h2>
-    <p>
-      Diese Firmware basiert auf dem quelloffenen
-      <a href="https://github.com/panbachi/wordclock" target="_blank" rel="noopener">Wordclock-Projekt von panbachi</a>
-      (<a href="https://www.panbachi.de" target="_blank" rel="noopener">panbachi.de</a>), lizenziert unter der
-      <a href="LICENSE">MIT-Lizenz</a>. Sie wurde um eine E-Mail-Funktion erweitert und enthält die oben genannten Bugfixes.
-      Der Quellcode kann auf Anfrage zur Verfügung gestellt werden.
-    </p>
+    <h2>Spätere Updates per WLAN</h2>
+    <p>Das geht ab dieser Version, auch vom Handy.</p>
+    <ol>
+      <li>Einstellungsseite der Uhr öffnen, zum Beispiel <code>http://wortuhr.local</code>.</li>
+      <li>Unter „Firmware-Update“ auf „Nach Update suchen“ tippen und bestätigen.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Uhr nicht erreichbar?</h2>
+    <ul>
+      <li>Handy oder Computer müssen im selben WLAN sein wie die Uhr.</li>
+      <li>Manche Geräte öffnen <code>.local</code>-Adressen nicht. Dann hilft die IP-Adresse der Uhr aus der Geräteliste des Routers.</li>
+      <li>Leuchtet nur unten links ein gelbes Licht, verbindet sich die Uhr oder wartet auf die Einrichtung.</li>
+      <li>Ohne WLAN öffnet die Uhr ein eigenes Netz, das mit „WORTUHR-“ beginnt. Damit verbinden und das WLAN neu einrichten.</li>
+    </ul>
+  </div>
+
+  <div class="card unsupported">
+    <h2>Installation in diesem Browser nicht möglich</h2>
+    <p>Die Installation per USB braucht <b>Google Chrome</b> oder <b>Microsoft Edge</b> auf einem Computer.</p>
   </div>
 
   <footer>
-    Bereitgestellt ohne Gewähr – bitte lies dir die Hinweise oben vor der Installation durch.
-    Basierend auf <a href="https://github.com/panbachi/wordclock" target="_blank" rel="noopener">panbachi/wordclock</a> (MIT License, © 2018 panbachi).
+    Bereitgestellt ohne Gewähr. <a href="https://github.com/niclasben/Wortuhr-update">niclasben/Wortuhr-update</a>,
+    basierend auf <a href="https://github.com/panbachi/wordclock">panbachi/wordclock</a> (<a href="LICENSE">MIT-Lizenz</a>, © 2018 panbachi).
+    Der Quellcode liegt im Ordner <code>firmware</code>.
   </footer>
 
 </div>
