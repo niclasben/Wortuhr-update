@@ -69,7 +69,8 @@ static bool read(const char* path, JsonDocument& doc) {
 
 void Config::load() {
   DynamicJsonDocument doc(2048);
-  if (!read(PATH, doc) && !read(NEW_PATH, doc)) {
+  // Ist die neue Datei vollstaendig, wurde sie nur nicht mehr umbenannt.
+  if (!read(NEW_PATH, doc) && !read(PATH, doc)) {
     Serial.println(F("Keine lesbare Konfiguration, nutze Standardwerte."));
     return;
   }
@@ -99,14 +100,27 @@ void Config::load() {
   const String storedName = cleanName(doc["name"] | "");
   if (storedName.length()) name = storedName;
   language = languageById(doc["language"] | DEFAULT_LANGUAGE);
-  rotated = doc["rotated"] | rotated;
+  // Version 2026.12.25 speicherte die Drehung in Vierteln.
+  rotated = doc["rotated"] | ((doc["rotation"] | 0) == 2);
   mirrored = doc["mirrored"] | mirrored;
   minuteMode = constrain(doc["minute_mode"] | minuteMode, int(MINUTES_NEAREST), int(MINUTES_DOWN));
   threeQuarter = doc["three_quarter"] | threeQuarter;
   Special::read(doc);
 }
 
-bool Config::save() {
+static bool readable(const char* path) {
+  DynamicJsonDocument doc(2048);
+  return read(path, doc);
+}
+
+// Nach einem Absturz der alten Firmware kann dieselbe Datei mehrfach vorhanden sein.
+static void removeAll(const char* path) {
+  for (int i = 0; i < 5 && SPIFFS.remove(path); i++) {}
+}
+
+static bool writeNew() {
+  using namespace Config;
+  removeAll(NEW_PATH);
   File file = SPIFFS.open(NEW_PATH, "w");
   if (!file) return false;
 
@@ -124,7 +138,7 @@ bool Config::save() {
   json.add("animated", animated);
   json.add("healthcheck", ledCheck);
   json.add("tz_auto", autoTimezone);
-  json.add("timezone", timezone);
+  json.add("timezone", Config::timezone);
   json.add("ntp", ntpServer);
   json.add("dnd_active", nightActive);
   json.add("dnd_start_hour", nightStart / 60);
@@ -142,7 +156,16 @@ bool Config::save() {
   json.endObject();
   const bool ok = json.finish();
   file.close();
-  if (!ok) return false;
-  SPIFFS.remove(PATH);
-  return SPIFFS.rename(NEW_PATH, PATH);
+  return ok && readable(NEW_PATH);
+}
+
+bool Config::save() {
+  // Ein beschaedigtes Dateisystem kann einzelne Versuche verderben, der naechste nutzt andere Stellen.
+  for (int attempt = 0; attempt < 3; attempt++) {
+    if (!writeNew()) continue;
+    removeAll(PATH);
+    if (SPIFFS.rename(NEW_PATH, PATH) && readable(PATH)) return true;
+    if (readable(NEW_PATH)) return true;  // load() liest sie zuerst
+  }
+  return false;
 }
