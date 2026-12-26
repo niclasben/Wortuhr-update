@@ -1,40 +1,53 @@
-# Wortuhr Firmware-Update (Browser-Flasher)
+# Wortuhr Firmware
 
-Diese Seite ermöglicht es, bereits gebaute Wortuhren direkt aus dem Chrome- oder
-Edge-Browser mit einem Bugfix-Update zu versorgen — ganz ohne Arduino IDE,
-ohne Bibliotheken-Installation.
+Firmware für Wortuhren mit Wemos D1 mini (ESP8266) und 11 × 10 Buchstaben. Alle Uhren verwenden dieselbe
+Datei `wortuhr.bin`. Voreingestellt ist die hochdeutsche Frontplatte.
 
-Enthaltene Fixes gegenüber der ursprünglich ausgelieferten Firmware:
+`index.html` installiert sie per USB direkt aus Chrome oder Edge. Danach laufen Updates per WLAN über die
+Einstellungsseite der Uhr.
 
-- „Automatische Zeitzone“ lässt sich jetzt korrekt deaktivieren und speichern.
-- Das Web-Interface lädt nach dem Speichern von Einstellungen zuverlässig,
-  ohne dass ein Neustart der Uhr nötig ist (Heap-Fragmentierung behoben).
-- Farb- und Helligkeitsänderungen erscheinen sofort auf der Uhr statt erst
-  nach 1–2 Minuten.
+## Updates verteilen
 
-Die Seite nutzt [ESP Web Tools](https://esphome.github.io/esp-web-tools/) und
-die Web-Serial-API des Browsers, um das kompilierte Firmware-Image direkt per
-USB auf den Wemos D1 mini zu übertragen.
+„Nach Update suchen“ auf der Einstellungsseite vergleicht die Version der Uhr mit `manifest.json` unter
+`https://niclasben.github.io/Wortuhr-update/`. Ist dort eine neuere, lädt der Browser `wortuhr.bin` und schickt sie
+an die Uhr. Für eine neue Version:
 
-## Herkunft & Lizenz
+1. `FIRMWARE_VERSION` in `firmware/wortuhr/hardware.h` und `version` in `manifest.json` gleich setzen.
+2. `firmware/build.sh` ausführen und auf einer Uhr testen.
+3. `wortuhr.bin` und `manifest.json` in dieses Repository übernehmen.
 
-Basiert auf dem quelloffenen [Wordclock-Projekt von
-panbachi](https://github.com/panbachi/wordclock) ([panbachi.de](https://www.panbachi.de)),
-lizenziert unter der [MIT-Lizenz](LICENSE), erweitert um eine
-E-Mail-Funktion sowie die oben genannten Bugfixes.
+Die Adresse steht in `firmware/wortuhr/src/special.h`. Sie darf sich nach dem Verteilen nicht mehr ändern.
 
-## Hosten via GitHub Pages
+## Adressen
 
-1. Repo-Inhalt (`index.html`, `manifest.json`, `wordclock-email.bin`, `LICENSE`)
-   in ein neues GitHub-Repository hochladen.
-2. In den Repo-Einstellungen unter **Settings → Pages** die Quelle auf
-   „Deploy from branch“, Branch `main`, Ordner `/ (root)` stellen.
-3. Nach ein bis zwei Minuten ist die Seite unter
-   `https://<benutzername>.github.io/<repo-name>/` erreichbar.
+Die erste Uhr im WLAN heißt `http://wortuhr.local`. Ist der Name schon vergeben, bekommt die neue Uhr
+dauerhaft einen Namen mit ihrer Chip-Kennung, zum Beispiel `http://wortuhr-a3f2.local`. „Weitere Uhren suchen“
+auf der Einstellungsseite listet alle Uhren im selben WLAN auf.
 
-## Neue Firmware-Version veröffentlichen
+## Andere Frontplatten und LED-Platten
 
-Kompilierte `.bin`-Datei (Arduino IDE → Sketch → „Kompilierte Binärdatei
-exportieren“) als `wordclock-email.bin` in dieses Repo hochladen und dabei die
-vorhandene Datei ersetzen. Optional die `version` in `manifest.json`
-aktualisieren, damit Nutzer die neue Version erkennen.
+Beides steht auf der Einstellungsseite unter „Aufbau der Uhr“ und bleibt nach Updates erhalten:
+
+- **Sprache:** Hochdeutsch oder Schweizerdeutsch. Eine weitere Frontplatte braucht nur einen Eintrag in
+  `firmware/wortuhr/src/layout.cpp`.
+- **LED-Platte:** um 180° gedreht oder links und rechts vertauscht.
+
+## Selbst bauen
+
+Benötigt werden die Arduino IDE oder `arduino-cli`, das Board-Paket `esp8266` 3.0.2 und die Bibliotheken
+ArduinoJson 6, FastLED 3.5 und WiFiManager 2.0.10 oder neuer.
+
+```bash
+firmware/build.sh
+```
+
+In der Arduino IDE: `firmware/wortuhr/wortuhr.ino` öffnen, Board „LOLIN(WEMOS) D1 R2 & mini“,
+Flash Size „4MB (FS:2MB)“. Die Flash-Einteilung nicht ändern, sonst gehen die gespeicherten Einstellungen verloren.
+
+Über `src/special.h` lassen sich Sonderversionen einzelner Uhren anschließen. Sie haben eine eigene Kennung, damit
+Uhr und Update nicht verwechselt werden.
+
+## Herkunft und Lizenz
+
+Basiert auf
+[panbachi/wordclock](https://github.com/panbachi/wordclock), [MIT-Lizenz](LICENSE).
